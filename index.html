@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENZI | Crafted By Fire. Remembered Forever.</title>
+    <style>
+        /* -------------------------------------------------------------------------- */
+        /* 1. DESIGN SYSTEM & VARIABLE ARCHITECTURE                                   */
+        /* -------------------------------------------------------------------------- */
+        :root {
+            --color-obsidian: #0A0A0A;
+            --color-obsidian-soft: #121212;
+            --color-gold: #D4AF37;
+            --color-gold-glow: rgba(212, 175, 55, 0.15);
+            --color-copper: #B87333;
+            --color-emerald: #0F766E;
+            --color-ivory: #F8F5F0;
+            --color-ivory-dim: rgba(248, 245, 240, 0.6);
+            --glass-bg: rgba(18, 18, 18, 0.6);
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --font-display: 'Didot', 'Bodoni MT', 'Cinzel', serif;
+            --font-sans: 'Gill Sans', 'Gill Sans MT', 'Helvetica Neue', sans-serif;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-slow: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 2. BASE RESET & GROUNDWORK                                                 */
+        /* -------------------------------------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--color-obsidian);
+            color: var(--color-ivory);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-obsidian);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-copper);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-gold);
+        }
+
+        /* Typography Utilities */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            letter-spacing: 0.1em;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-weight: 300;
+            line-height: 1.8;
+            letter-spacing: 0.03em;
+            color: var(--color-ivory-dim);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Global Structural Framework */
+        .section-padding {
+            padding: 10rem 10% 10rem 10%;
+        }
+
+        @media (max-width: 1200px) {
+            .section-padding { padding: 7rem 5% 7rem 5%; }
+        }
+        @media (max-width: 768px) {
+            .section-padding { padding: 5rem 20px 5rem 20px; }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 3. ULTRA-LUXURY GLASSMORPHISM FLOATING NAVIGATION                          */
+        /* -------------------------------------------------------------------------- */
+        .nav-container {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 1400px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            padding: 1rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container:hover {
+            border-color: var(--color-gold);
+            box-shadow: 0 25px 60px var(--color-gold-glow);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 0.3em;
+            color: var(--color-ivory);
+            font-weight: 400;
+            position: relative;
+        }
+
+        .logo span {
+            color: var(--color-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--color-gold);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            border: 1px solid var(--color-gold);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            background: linear-gradient(to right, transparent 50%, var(--color-gold) 50%);
+            background-size: 200% 100%;
+            background-position: left bottom;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-cta:hover {
+            color: var(--color-obsidian);
+            background-position: right bottom;
+            box-shadow: 0 0 20px var(--color-gold-glow);
+        }
+
+        /* Mobile Nav Toggle via Pure CSS */
+        .menu-toggle {
+            display: none;
+        }
+
+        @media (max-width: 992px) {
+            .nav-container {
+                width: 90%;
+                padding: 1rem 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 4. CINEMATIC HERO SECTION                                                  */
+        /* -------------------------------------------------------------------------- */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Kinetic Luxury Canvas Background */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.9) 100%),
+                        url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop') center center / cover no-repeat;
+            transform: scale(1.05);
+            animation: subtleZoom 20s ease-out infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes subtleZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+            margin-top: 5rem;
+        }
+
+        .hero-tagline {
+            font-size: 0.9rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+            display: block;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.5s ease-out;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .hero-btn-group {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-copper));
+            color: var(--color-obsidian);
+            padding: 1.2rem 3rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 0;
+            border: none;
+            box-shadow: 0 10px 30px rgba(184, 115, 51, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(214, 175, 55, 0.5);
+            color: var(--color-obsidian);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(248, 245, 240, 0.3);
+            color: var(--color-ivory);
+            padding: 1.2rem 3rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            background: transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-gold);
+            background: rgba(258, 245, 240, 0.05);
+            color: var(--color-gold);
+        }
+
+        @media (max-width: 576px) {
+            .hero-btn-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Animations Framework */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 5. THE EDITORIAL EXPERIENCE (MAGAZINE STYLE)                               */
+        /* -------------------------------------------------------------------------- */
+        .editorial-section {
+            background: var(--color-obsidian-soft);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 8rem;
+            position: relative;
+        }
+
+        .editorial-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, var(--color-gold-glow) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .editorial-img-wrapper {
+            position: relative;
+        }
+
+        .editorial-main-img {
+            width: 85%;
+            height: 650px;
+            object-fit: cover;
+            border: 1px solid rgba(214, 175, 55, 0.1);
+            transition: var(--transition-slow);
+        }
+
+        .editorial-offset-img {
+            position: absolute;
+            bottom: -4rem;
+            right: 0;
+            width: 50%;
+            height: 350px;
+            object-fit: cover;
+            border: 4px solid var(--color-obsidian);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            transition: var(--transition-slow);
+        }
+
+        .editorial-img-wrapper:hover .editorial-main-img {
+            transform: scale(1.02);
+        }
+
+        .editorial-img-wrapper:hover .editorial-offset-img {
+            transform: translateY(-10px) scale(1.05);
+            border-color: var(--color-gold);
+        }
+
+        .section-subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 0.4em;
+            color: var(--color-copper);
+            margin-bottom: 1.5rem;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 2.5rem;
+            color: var(--color-ivory);
+        }
+
+        .section-title span {
+            font-style: italic;
+            color: var(--color-gold);
+            text-transform: lowercase;
+        }
+
+        .editorial-text {
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .editorial-quote {
+            border-left: 2px solid var(--color-gold);
+            padding-left: 2rem;
+            margin: 3rem 0;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--color-ivory);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 992px) {
+            .editorial-section {
+                grid-template-columns: 1fr;
+                gap: 5rem;
+            }
+            .editorial-main-img { width: 100%; height: 450px; }
+            .editorial-offset-img { display: none; }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 6. SIGNATURE COLLECTION (PREMIUM CARD SHOWCASE)                            */
+        /* -------------------------------------------------------------------------- */
+        .collection-section {
+            background: var(--color-obsidian);
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .collection-card {
+            background: linear-gradient(180deg, #161616 0%, #0F0F0F 100%);
+            border: 1px solid rgba(255,255,255,0.03);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 40%, rgba(10,10,10,0.95) 90%);
+            z-index: 2;
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2.5rem;
+            z-index: 3;
+            transition: var(--transition-smooth);
+        }
+
+        .card-price {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        /* Luxury Hover Interactions */
+        .collection-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(214,175,55,0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .collection-card:hover .card-img {
+            transform: scale(1.1) rotate(1deg);
+        }
+
+        .collection-card:hover .card-description {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 100px;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 992px) {
+            .collection-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .collection-grid { grid-template-columns: 1fr; }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 7. AMBIENCE SHOWCASE (EMERALD LUXURY RHYTHM GRID)                           */
+        /* -------------------------------------------------------------------------- */
+        .ambience-section {
+            background: linear-gradient(180deg, var(--color-obsidian-soft) 0%, #070B0A 100%);
+            position: relative;
+        }
+
+        .ambience-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 6rem auto;
+        }
+
+        .ambience-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .ambience-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(15, 118, 110, 0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .ambience-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+            filter: grayscale(20%);
+        }
+
+        .ambience-item::after {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.2) 0%, transparent 100%);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .ambience-item:hover img {
+            transform: scale(1.06);
+            filter: grayscale(0%);
+        }
+
+        .ambience-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Advanced Layout Variations for Asymmetric Editorial Feel */
+        .item-1 { grid-column: span 7; height: 500px; }
+        .item-2 { grid-column: span 5; height: 380px; }
+        .item-3 { grid-column: span 4; height: 400px; }
+        .item-4 { grid-column: span 8; height: 520px; }
+
+        @media (max-width: 768px) {
+            .ambience-item { grid-column: span 12 !important; height: 350px !important; }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 8. CHEF'S PHILOSOPHY                                                       */
+        /* -------------------------------------------------------------------------- */
+        .chef-section {
+            background: var(--color-obsidian);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8rem;
+            align-items: center;
+        }
+
+        .chef-content {
+            padding-right: 2rem;
+        }
+
+        .chef-img-frame {
+            position: relative;
+            border: 1px solid var(--color-gold);
+            padding: 2rem;
+        }
+
+        .chef-img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+        }
+
+        .chef-signature {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-gold);
+            margin-top: 2rem;
+            display: block;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 992px) {
+            .chef-section { grid-template-columns: 1fr; gap: 4rem; }
+            .chef-content { padding-right: 0; }
+            .chef-img { height: 450px; }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 9. WHY ZENZI (PREMIUM FEATURE VALUE DRIVERS)                              */
+        /* -------------------------------------------------------------------------- */
+        .why-section {
+            background: var(--color-obsidian-soft);
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            margin-top: 6rem;
+        }
+
+        .feature-card {
+            background: #111;
+            padding: 4rem 2.5rem;
+            border: 1px solid rgba(255,255,255,0.02);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%; width: 0; height: 2px;
+            background: var(--color-gold);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.15em;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: #151515;
+            border-color: rgba(212,175,55,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .feature-card:hover::after {
+            width: 60%;
+        }
+
+        @media (max-width: 992px) {
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 576px) {
+            .features-grid { grid-template-columns: 1fr; }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 10. LUXURY GLASS TESTIMONIALS                                             */
+        /* -------------------------------------------------------------------------- */
+        .reviews-section {
+            background: linear-gradient(180deg, var(--color-obsidian-soft) 0%, var(--color-obsidian) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .review-card {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.04);
+            padding: 4rem 3rem;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .review-card::before {
+            content: "“";
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            font-family: var(--font-display);
+            font-size: 6rem;
+            color: rgba(214, 175, 55, 0.08);
+            line-height: 1;
+        }
+
+        .review-rating {
+            color: var(--color-gold);
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            font-size: 1rem;
+            color: var(--color-ivory);
+        }
+
+        .review-author {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-gold);
+        }
+
+        .review-status {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-ivory-dim);
+            margin-top: 0.3rem;
+            display: block;
+        }
+
+        .review-card:hover {
+            border-color: rgba(214,175,55,0.2);
+            background: rgba(25, 25, 25, 0.6);
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        @media (max-width: 992px) {
+            .reviews-container { grid-template-columns: 1fr; }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 11. RESERVATION SYSTEM (CONVERSION ENGINE)                                 */
+        /* -------------------------------------------------------------------------- */
+        .reservation-section {
+            background: linear-gradient(rgba(10,10,10,0.85), rgba(10,10,10,0.85)), 
+                        url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1974&auto=format&fit=crop') center center / cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .reservation-box {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid var(--color-gold);
+            padding: 5rem 4rem;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        .reservation-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3.5rem;
+            text-align: left;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group-full {
+            grid-column: span 2;
+        }
+
+        .reservation-form input, 
+        .reservation-form select {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(248, 245, 240, 0.2);
+            padding: 1rem 0;
+            color: var(--color-ivory);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .reservation-form input:focus, 
+        .reservation-form select:focus {
+            outline: none;
+            border-bottom-color: var(--color-gold);
+        }
+
+        .reservation-form label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-gold);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Custom treatment for options drop down */
+        .reservation-form select option {
+            background: var(--color-obsidian);
+            color: var(--color-ivory);
+        }
+
+        .reservation-box .btn-primary {
+            grid-column: span 2;
+            margin-top: 2rem;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .reservation-box { padding: 3rem 1.5rem; }
+            .reservation-form { grid-template-columns: 1fr; }
+            .form-group-full { grid-column: span 1; }
+            .reservation-box .btn-primary { grid-column: span 1; }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* 12. HIGH-END EDITORIAL FOOTER                                              */
+        /* -------------------------------------------------------------------------- */
+        .footer {
+            background: #050505;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            padding: 6rem 10% 3rem 10%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 5rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+            letter-spacing: 0.15em;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: var(--color-ivory-dim);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(248, 245, 240, 0.05);
+            padding-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--color-ivory-dim);
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 992px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+        }
+        @media (max-width: 576px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- FLOATING GLASSMORPHISM NAVIGATION                                        -->
+    <!-- ------------------------------------------------------------------------ -->
+    <nav class="nav-container">
+        <a href="#" class="logo">ZENZI<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#ambience">Ambience</a></li>
+            <li><a href="#philosophy">Philosophy</a></li>
+        </ul>
+        <a href="#reserve" class="nav-cta">Reserve Private Table</a>
+    </nav>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- CINEMATIC HERO SECTION                                                    -->
+    <!-- ------------------------------------------------------------------------ -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <span class="hero-tagline">An Uncompromising Culinary Masterpiece</span>
+            <h1 class="hero-title">Crafted By Fire.<br>Remembered Forever.</h1>
+            <div class="hero-btn-group">
+                <a href="#reserve" class="btn-primary">Secure a Reservation</a>
+                <a href="#collection" class="btn-secondary">Explore Collection</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- EDITORIAL STORYTELLING SECTION                                            -->
+    <!-- ------------------------------------------------------------------------ -->
+    <section id="experience" class="editorial-section section-padding">
+        <div class="editorial-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?q=80&w=2070&auto=format&fit=crop" alt="Premium Steak Searing" class="editorial-main-img">
+            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=2157&auto=format&fit=crop" alt="Fine Wine Pouring" class="editorial-offset-img">
+        </div>
+        <div class="editorial-content">
+            <span class="section-subtitle">The Signature Ritual</span>
+            <h2 class="section-title">Where raw element meets <span>haute cuisine</span></h2>
+            <p class="editorial-text">At ZENZI, dining is not an event—it is an indelible memory. We source exceptionally rare, custom-aged cuts from verified sustainable heritage ranches, transforming tradition into an absolute art form through precise custom open-flame masonry architecture.</p>
+            <div class="editorial-quote">
+                "The smoke is our paintbrush. The pristine iron grate, our empty canvas."
+            </div>
+            <p class="editorial-text">Every single movement inside our theater of culinary presentation is executed with meticulous choreography, balancing intense searing heat against pure calculated refinement.</p>
+        </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- SIGNATURE COLLECTION SHOWCASE                                             -->
+    <!-- ------------------------------------------------------------------------ -->
+    <section id="collection" class="collection-section section-padding">
+        <span class="section-subtitle" style="text-align: center;">Curated Masterpieces</span>
+        <h2 class="section-title" style="text-align: center; margin-bottom: 1rem;">The Signature Collection</h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 5rem auto;">An elite, uncompromised progression of rare visual presentation and exquisite, profound flavor clarity.</p>
+        
+        <div class="collection-grid">
+            <!-- Card 1 -->
+            <div class="collection-card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=2070&auto=format&fit=crop" alt="A5 Japanese Wagyu" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="card-price">$240</span>
+                    <h3 class="card-title">A5 Miyazaki Wagyu</h3>
+                    <p class="card-description">Meticulously seared over pristine Japanese white Binchotan oak charcoal, accompanied by delicate hand-harvested flaked sea salt crystals and fresh micro-greens.</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="collection-card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1543353071-10c8ba85a904?q=80&w=2070&auto=format&fit=crop" alt="The Tomahawk Ritual" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="card-price">$185</span>
+                    <h3 class="card-title">Dry-Aged Tomahawk</h3>
+                    <p class="card-description">A massive 45-day custom dry-aged bone-in masterpiece infused perfectly with native aromatic woodsmoke, elements of roasted garlic confit, and fresh rosemary sprigs.</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="collection-card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1511381939415-e44015466834?q=80&w=2144&auto=format&fit=crop" alt="The Imperial Osetra Caviar" class="card-img">
+                </div>
+                <div class="card-content">
+                    <span class="card-price">$310</span>
+                    <h3 class="card-title">Imperial Reserve Crudo</h3>
+                    <p class="card-description">Wafer-thin premium tenderloin sheets layered flawlessly with prestigious Imperial Osetra Caviar, subtle cold-pressed gold olive oil, and delicate edible gold leaf.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- ARCHITECTURAL AMBIENCE SECTION                                            -->
+    <!-- ------------------------------------------------------------------------ -->
+    <section id="ambience" class="ambience-section section-padding">
+        <div class="ambience-header">
+            <span class="section-subtitle">Spatial Luxury</span>
+            <h2 class="section-title">An atmosphere of <span>absolute intimacy</span></h2>
+            <p>Designed by award-winning architectural minds, ZENZI balances deep rich obsidian monolith structures against soft, organic kinetic amber lighting elements.</p>
+        </div>
+        
+        <div class="ambience-grid">
+            <div class="ambience-item item-1">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=2070&auto=format&fit=crop" alt="The Main Dining Vault">
+            </div>
+            <div class="ambience-item item-2">
+                <img src="https://images.unsplash.com/photo-1560624052-449f5ddf0c31?q=80&w=1935&auto=format&fit=crop" alt="The Sommelier's Sanctum">
+            </div>
+            <div class="ambience-item item-3">
+                <img src="https://images.unsplash.com/photo-1574096079513-d8259312b785?q=80&w=1974&auto=format&fit=crop" alt="Bespoke Table Layout">
+            </div>
+            <div class="ambience-item item-4">
+                <img src="https://images.unsplash.com/photo-1485686531765-ba63b07845a7?q=80&w=2072&auto=format&fit=crop" alt="The Private Hearth lounge">
+            </div>
+        </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- CHEF'S PHILOSOPHY                                                       -->
+    <!-- ------------------------------------------------------------------------ -->
+    <section id="philosophy" class="chef-section section-padding">
+        <div class="chef-content">
+            <span class="section-subtitle">The Culinary Alchemist</span>
+            <h2 class="section-title">Purity. Precision.<br><span>No Compromise.</span></h2>
+            <p class="editorial-text" style="margin-bottom: 2rem;">"We do not mask the essence of our ingredients; we elevate their absolute truth. To work with fire is to understand the balance between untamed raw power and complete structural elegance."</p>
+            <p class="editorial-text">Every cut of exceptional meat undergoes a rigorous molecular evaluation and custom dry-aging protocol monitored meticulously inside our glass vault chambers, ensuring profound flavor depth seen nowhere else on earth.</p>
+            <span class="chef-signature">Chef Marcus Vance</span>
+        </div>
+        <div class="chef-img-frame">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=1954&auto=format&fit=crop" alt="Chef Marcus Vance" class="chef-img">
+        </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- WHY ZENZI - FEATURE DISTINCTION VALUE                                    -->
+    <!-- ------------------------------------------------------------------------ -->
+    <section class="why-section section-padding">
+        <span class="section-subtitle">The Standard of Distinction</span>
+        <h2 class="section-title">The Pillars of <span>ZENZI</span></h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>A5 Heritage Sourcing</h3>
+                <p>Exclusive direct allocations from legendary regional farms in Japan and Australia.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>Custom Dry-Aging Vault</h3>
+                <p>Environmentally controlled structural chambers lined with premium Himalayan pink salt brick walls.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>Elite Sommeliers</h3>
+                <p>Over 1,400 rare, historic global vintages carefully indexed within our private subterranean cellar.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>Micro-Climate Dining</h3>
+                <p>Advanced discrete acoustic dampening and isolated clean airflow ventilation engineering.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- TESTIMONIALS                                                             -->
+    <!-- ------------------------------------------------------------------------ -->
+    <section class="reviews-section section-padding">
+        <span class="section-subtitle" style="text-align: center;">Verified Guest Chronicles</span>
+        <h2 class="section-title" style="text-align: center;">Revered by Global Connoisseurs</h2>
+        
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="review-rating">★★★★★</div>
+                <p class="review-text">"The Wagyu completely altered my entire structural understanding of texture. An absolute masterpiece of theatrical culinary achievement."</p>
+                <span class="review-author">Elena Rostova</span>
+                <span class="review-status">Michelin Guide Critic</span>
+            </div>
+            <div class="review-card">
+                <div class="review-rating">★★★★★</div>
+                <p class="review-text">"Unmatched, profound privacy matched with service that anticipates your actions before you realize them yourself. A rare luxury oasis."</p>
+                <span class="review-author">Sir David Kensington</span>
+                <span class="review-status">Aman Club Member</span>
+            </div>
+            <div class="review-card">
+                <div class="review-rating">★★★★★</div>
+                <p class="review-text">"The custom brick-fired open architecture infuses an unbelievable clean smoke note found nowhere else. Magnificent."</p>
+                <span class="review-author">Chef Jean-Luc Marais</span>
+                <span class="review-status">Three-Star Michelin Chef</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- RESERVATION ENGINE                                                       -->
+    <!-- ------------------------------------------------------------------------ -->
+    <section id="reserve" class="reservation-section section-padding">
+        <div class="reservation-box">
+            <span class="section-subtitle">Secure Your Experience</span>
+            <h2 class="section-title" style="margin-bottom: 1rem;">Private Allocation</h2>
+            <p>Due to extremely limited daily curations, priority seating is reserved primarily for members and advance applications.</p>
+            
+            <form class="reservation-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Identity</label>
+                    <input type="text" id="name" placeholder="Lord / Lady / Mr / Mrs..." required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Secure Digital Mail</label>
+                    <input type="email" id="email" placeholder="name@domain.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Guest Count</label>
+                    <select id="guests">
+                        <option>2 Guests</option>
+                        <option>4 Guests</option>
+                        <option>Private Enclave (6-12 Guests)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Target Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group form-group-full">
+                    <label for="notes">Special Architectural Concierge Requests</label>
+                    <input type="text" id="notes" placeholder="Dietary restrictions, rare vintages, structural preferences...">
+                </div>
+                <button type="submit" class="btn-primary">Submit Reservation Request</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------------ -->
+    <!-- PREMIUM FOOTER                                                           -->
+    <!-- ------------------------------------------------------------------------ -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">ZENZI<span>.</span></a>
+                <p>An ultra-premium, uncompromising sensory environment completely dedicated to the absolute limits of rare fine dining.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Sojourn</h4>
+                <ul class="footer-links">
+                    <li><a href="#experience">The Ritual</a></li>
+                    <li><a href="#collection">The Menu</a></li>
+                    <li><a href="#ambience">The Space</a></li>
+                    <li><a href="#reserve">Reservations</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Hours</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Sunset – Midnight</a></li>
+                    <li><a href="#">Tuesday – Sunday</a></li>
+                    <li><a href="#">Mondays: Private Rest</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Enclaves</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Mayfair, London</a></li>
+                    <li><a href="#">Ginza, Tokyo</a></li>
+                    <li><a href="#">Manhattan, New York</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ZENZI Haute Hospitality Group. Architectural design certified.</p>
+            <p>Designed for Ultimate Client Conversion.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
